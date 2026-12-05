@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+ <defs><linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#edf2f4"/></linearGradient><linearGradient id="left" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e7f0f3"/><stop offset="1" stop-color="#d3e2e8"/></linearGradient><linearGradient id="right" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f5f8f9"/></linearGradient></defs>
+ <rect x="8" y="8" width="240" height="240" rx="68" fill="url(#tile)" stroke="#d9e3e7" stroke-width="2"/>
+ <rect x="38" y="38" width="180" height="180" rx="46" fill="url(#left)"/>
+ <path d="M128 38 H172 C197 38 218 59 218 84 V172 C218 197 197 218 172 218 H128 Z" fill="url(#right)"/>
+ <rect x="38" y="38" width="180" height="180" rx="46" fill="none" stroke="#354c58" stroke-width="5"/>
+ <!-- Two inward-facing profiles meet at the nose. -->
+ <path d="M108 55 C103 71 104 89 112 100 L128 119 L113 130 C108 134 109 140 115 143 C121 147 122 154 118 160 C114 168 114 182 119 199" fill="none" stroke="#354c58" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M148 55 C153 71 152 89 144 100 L128 119 L143 130 C148 134 147 140 141 143 C135 147 134 154 138 160 C142 168 142 182 137 199" fill="none" stroke="#6e8793" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M78 94 Q84 91 90 94 M166 94 Q172 91 178 94" fill="none" stroke="#354c58" stroke-width="5" stroke-linecap="round"/>
+ <path d="M84 163 Q96 169 108 163 M148 163 Q160 169 172 163" fill="none" stroke="#7c929d" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

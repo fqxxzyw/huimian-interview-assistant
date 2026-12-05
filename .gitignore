@@ -1,0 +1,23 @@
+# 开发环境、用户数据和构建产物
+node_modules/
+release/
+*-profile*/
+*-test*/
+*test-profile*/
+*test-profile/
+check-profile/
+multi-file-fixtures/
+*.log
+*.tmp
+.env
+.env.*
+settings.encrypted
+# 本地语音运行时和模型（文件较大，需单独准备）
+local-asr/*
+!local-asr/worker.py
+__pycache__/
+*.pyc
+# 测试生成的素材和截图
+*.png
+test-material.*
+test-review-export.md
