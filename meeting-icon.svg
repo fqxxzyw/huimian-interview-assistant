@@ -1,12 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
- <defs><linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#edf2f4"/></linearGradient><linearGradient id="left" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e7f0f3"/><stop offset="1" stop-color="#d3e2e8"/></linearGradient><linearGradient id="right" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f5f8f9"/></linearGradient></defs>
- <rect x="8" y="8" width="240" height="240" rx="68" fill="url(#tile)" stroke="#d9e3e7" stroke-width="2"/>
- <rect x="38" y="38" width="180" height="180" rx="46" fill="url(#left)"/>
- <path d="M128 38 H172 C197 38 218 59 218 84 V172 C218 197 197 218 172 218 H128 Z" fill="url(#right)"/>
- <rect x="38" y="38" width="180" height="180" rx="46" fill="none" stroke="#354c58" stroke-width="5"/>
- <!-- Two inward-facing profiles meet at the nose. -->
- <path d="M108 55 C103 71 104 89 112 100 L128 119 L113 130 C108 134 109 140 115 143 C121 147 122 154 118 160 C114 168 114 182 119 199" fill="none" stroke="#354c58" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M148 55 C153 71 152 89 144 100 L128 119 L143 130 C148 134 147 140 141 143 C135 147 134 154 138 160 C142 168 142 182 137 199" fill="none" stroke="#6e8793" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M78 94 Q84 91 90 94 M166 94 Q172 91 178 94" fill="none" stroke="#354c58" stroke-width="5" stroke-linecap="round"/>
- <path d="M84 163 Q96 169 108 163 M148 163 Q160 169 172 163" fill="none" stroke="#7c929d" stroke-width="3.5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="lightTile" x1="20" y1="14" x2="236" y2="242" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.58" stop-color="#F6F6F7"/>
+      <stop offset="1" stop-color="#EAEAEF"/>
+    </linearGradient>
+    <linearGradient id="lightRim" x1="24" y1="16" x2="232" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D4D4D9"/>
+    </linearGradient>
+    <linearGradient id="talkLeft" x1="72" y1="66" x2="124" y2="142" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2E2E32"/>
+      <stop offset="1" stop-color="#18181B"/>
+    </linearGradient>
+    <linearGradient id="talkRight" x1="132" y1="74" x2="184" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9A9AA4"/>
+      <stop offset="1" stop-color="#63636C"/>
+    </linearGradient>
+    <linearGradient id="screenFrame" x1="44" y1="44" x2="212" y2="204" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3F3F46"/>
+      <stop offset="1" stop-color="#18181B"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="60" fill="url(#lightTile)"/>
+  <rect x="13.5" y="13.5" width="229" height="229" rx="58.5" stroke="url(#lightRim)" stroke-width="3"/>
+  <!-- Online dialogue pair inside the screen (forming abstract 「人」) -->
+  <path d="M124 66H110C89 66 72 83 72 104V142L92 128H119C121.8 128 124 125.8 124 123V66Z" fill="url(#talkLeft)"/>
+  <path d="M132 74H146C167 74 184 91 184 112V150L164 136H137C134.2 136 132 133.8 132 131V74Z" fill="url(#talkRight)"/>
+  <!-- Monitor screen completed from the 「云」 horizontal line, enclosing the pair -->
+  <rect x="44" y="44" width="168" height="128" rx="26" stroke="url(#screenFrame)" stroke-width="13"/>
+  <!-- Monitor stand / lower 「云」 base -->
+  <path d="M114 172L92 204H164L152 189" stroke="url(#screenFrame)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

@@ -1,4 +1,396 @@
-*{box-sizing:border-box}body{margin:0;background:#fff;color:#26363d;font:13px "Microsoft YaHei",sans-serif}header{height:48px;display:flex;align-items:center;gap:9px;padding:0 15px;border-bottom:1px solid #ebeff1;background:linear-gradient(145deg,#fff,#f8fafb);-webkit-app-region:drag}header img{width:28px;height:28px}header b{font-size:13px}.spacer{flex:1}.opacity{display:flex;align-items:center;gap:7px;font-size:10px;color:#8999a1;-webkit-app-region:no-drag}.opacity input{width:70px;accent-color:#677e88;cursor:pointer}button{border:0;background:transparent;font-size:21px;color:#87979e;cursor:pointer;-webkit-app-region:no-drag}main{height:calc(100vh - 48px);overflow:auto;padding:8px 18px 20px}section{padding:11px 0;border-bottom:1px solid #eff2f3}.label{font-size:10px;letter-spacing:.1em;color:#94a3aa}p{line-height:1.7;white-space:pre-wrap;margin:8px 0 0}.resize-mark{position:fixed;right:4px;bottom:2px;color:#bdc9ce;font-size:10px;pointer-events:none}
-#answers article{padding:10px 0 12px;border-bottom:1px solid #edf1f3}#answers article:last-child{border-bottom:0}#answers .question{font-size:11px;line-height:1.6;color:#9aa8af;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:5px}#answers .answer{font-size:13px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}#answers .latest .answer{color:#3e78ad}#answers .older .answer{color:#97a4ab}
+:root {
+  color-scheme: light;
+  --paper: #f4f5f7;
+  --panel: #ffffff;
+  --ink: #18181b;
+  --secondary: #52525b;
+  --muted: #8b8b94;
+  --border: rgba(24, 24, 27, 0.09);
+  --border-strong: rgba(24, 24, 27, 0.18);
+  --hover: rgba(24, 24, 27, 0.055);
+  --accent: #0f68d4;
+  --answer-latest: #0b51b3;
+  --accent-ink: #ffffff;
+  --accent-gradient: linear-gradient(140deg, #2794f8 0%, #0f68d4 56%, #0b51b3 100%);
+  --accent-shadow: 0 4px 12px -3px rgba(15, 104, 212, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --success: #1f9d63;
+  --danger: #c93b2f;
+  --danger-bg: rgba(201, 59, 47, 0.1);
+  --shadow: 0 10px 26px -20px rgba(24, 24, 27, 0.5);
+  --scroll: rgba(24, 24, 27, 0.18);
+  --spring: linear(0, 0.42, 0.85, 1.04, 1.05, 1.01, 0.99, 1);
+}
 
-#answers .answer{white-space:normal}#answers .answer p{margin:4px 0}#answers .answer ol,#answers .answer ul{margin:5px 0;padding-left:20px}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #141416;
+  --panel: #1c1c1f;
+  --ink: #f4f4f5;
+  --secondary: #a1a1aa;
+  --muted: #71717a;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --hover: rgba(255, 255, 255, 0.07);
+  --accent: #f4f4f5;
+  --answer-latest: #86c5ff;
+  --accent-ink: #111113;
+  --accent-gradient: linear-gradient(180deg, #ffffff 0%, #e4e4e7 100%);
+  --accent-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  --success: #46b483;
+  --danger: #e26d61;
+  --danger-bg: rgba(226, 109, 97, 0.14);
+  --shadow: 0 12px 28px -20px rgba(0, 0, 0, 0.76);
+  --scroll: rgba(255, 255, 255, 0.18);
+}
+
+* { box-sizing: border-box }
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(120% 54% at 50% 0%, color-mix(in srgb, var(--panel) 66%, transparent), transparent 72%),
+    var(--paper);
+  box-shadow: inset 0 0 0 1px var(--border);
+  font: 13.5px/1.65 "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  accent-color: var(--accent);
+}
+
+header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px 0 14px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--panel) 76%, transparent);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  -webkit-app-region: drag;
+}
+
+header img {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.brand-name {
+  font-size: 13.5px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 118px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--hover);
+  color: var(--secondary);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#status-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--muted) 16%, transparent);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body[data-running="true"] .status-dot {
+  background: var(--success);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 20%, transparent);
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 20%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--success) 7%, transparent); }
+}
+
+.spacer { flex: 1 }
+
+.transport {
+  display: inline-flex;
+  flex: none;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--hover);
+  -webkit-app-region: no-drag;
+}
+
+.transport-btn {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--secondary);
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.24s var(--spring),
+    box-shadow 0.18s ease,
+    opacity 0.16s ease;
+}
+
+.transport-btn svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+
+.transport-btn.start:not(:disabled) {
+  background: var(--accent-gradient);
+  color: var(--accent-ink);
+  box-shadow: var(--accent-shadow);
+}
+
+.transport-btn.start:not(:disabled):hover {
+  transform: translateY(-1px) scale(1.04);
+}
+
+.transport-btn.stop:not(:disabled) {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.transport-btn.stop:not(:disabled):hover {
+  background: color-mix(in srgb, var(--danger) 16%, transparent);
+  color: var(--danger);
+  transform: translateY(-1px) scale(1.04);
+}
+
+.transport-btn:not(:disabled):active {
+  transform: scale(0.9);
+}
+
+.transport-btn:disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
+  box-shadow: none;
+  color: var(--muted);
+}
+
+.opacity {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--secondary);
+  font-size: 11px;
+  white-space: nowrap;
+  -webkit-app-region: no-drag;
+}
+
+.opacity input {
+  width: 64px;
+  cursor: pointer;
+}
+
+.close-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--secondary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.24s var(--spring);
+  -webkit-app-region: no-drag;
+}
+
+.close-btn svg {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.close-btn:hover {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.close-btn:active {
+  transform: scale(0.9);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+main {
+  height: 100vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 61px 10px 12px;
+  scroll-padding-top: 61px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll) transparent;
+}
+
+main::-webkit-scrollbar { width: 6px }
+main::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 20px }
+
+section {
+  flex: none;
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--panel) 86%, transparent);
+  box-shadow: var(--shadow);
+}
+
+.answers-card {
+  flex: 1 0 auto;
+  min-height: 108px;
+}
+
+.label {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+}
+
+#caption {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+#caption:empty::before {
+  content: "等待字幕…";
+  color: var(--muted);
+}
+
+#answers:empty::before {
+  content: "回答建议会显示在这里";
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+#answers article {
+  padding: 11px 0;
+  overflow-wrap: anywhere;
+}
+
+#answers article:first-child { padding-top: 2px }
+
+#answers article + article {
+  border-top: 1px solid var(--border);
+}
+
+.question {
+  margin-bottom: 5px;
+  color: var(--secondary);
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+.latest .answer {
+  padding-inline-start: 11px;
+  border-inline-start: 2px solid var(--accent);
+  color: var(--answer-latest);
+}
+
+.older .answer { color: var(--secondary) }
+
+.answer p { margin: 4px 0 }
+
+.answer ol,
+.answer ul {
+  margin: 5px 0;
+  padding-left: 22px;
+}
+
+.answer pre {
+  overflow: auto;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--hover);
+}
+
+.resize-mark {
+  position: fixed;
+  right: 4px;
+  bottom: 1px;
+  color: var(--secondary);
+  font-size: 9px;
+  pointer-events: none;
+}
+
+@media (max-width: 470px) {
+  .opacity span { display: none }
+  .opacity input { width: 46px }
+  .status-pill { max-width: 88px }
+}
+
+@media (max-width: 372px) {
+  .brand-name { display: none }
+  .status-pill { display: none }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  header { background: var(--panel); backdrop-filter: none; -webkit-backdrop-filter: none }
+  section { background: var(--panel); backdrop-filter: none }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #answers article { animation: reveal 0.24s cubic-bezier(0.2, 0.85, 0.25, 1) }
+  @keyframes reveal {
+    from { opacity: 0.3; transform: translateY(4px) }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transport-btn,
+  .close-btn,
+  .status-dot {
+    transition: none;
+    animation: none;
+  }
+  .transport-btn:not(:disabled):active,
+  .close-btn:active {
+    transform: none;
+  }
+}
